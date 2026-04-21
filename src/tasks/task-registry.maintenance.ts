@@ -1,5 +1,6 @@
 import { readAcpSessionEntry } from "../acp/runtime/session-meta.js";
-import { loadSessionStore, resolveStorePath } from "../config/sessions.js";
+import { resolveStorePath } from "../config/sessions.js";
+import { readSessionStoreReadOnly } from "../config/sessions/store-read.js";
 import { isCronJobActive } from "../cron/active-jobs.js";
 import { getAgentRunContext } from "../infra/agent-events.js";
 import { parseAgentSessionKey } from "../routing/session-key.js";
@@ -40,7 +41,7 @@ let sweepInProgress = false;
 
 type TaskRegistryMaintenanceRuntime = {
   readAcpSessionEntry: typeof readAcpSessionEntry;
-  loadSessionStore: typeof loadSessionStore;
+  readSessionStoreReadOnly: typeof readSessionStoreReadOnly;
   resolveStorePath: typeof resolveStorePath;
   isCronJobActive: typeof isCronJobActive;
   getAgentRunContext: typeof getAgentRunContext;
@@ -57,7 +58,7 @@ type TaskRegistryMaintenanceRuntime = {
 
 const defaultTaskRegistryMaintenanceRuntime: TaskRegistryMaintenanceRuntime = {
   readAcpSessionEntry,
-  loadSessionStore,
+  readSessionStoreReadOnly,
   resolveStorePath,
   isCronJobActive,
   getAgentRunContext,
@@ -151,7 +152,7 @@ function hasBackingSession(task: TaskRecord): boolean {
     }
     const agentId = taskRegistryMaintenanceRuntime.parseAgentSessionKey(childSessionKey)?.agentId;
     const storePath = taskRegistryMaintenanceRuntime.resolveStorePath(undefined, { agentId });
-    const store = taskRegistryMaintenanceRuntime.loadSessionStore(storePath);
+    const store = taskRegistryMaintenanceRuntime.readSessionStoreReadOnly(storePath);
     return Boolean(findSessionEntryByKey(store, childSessionKey));
   }
 

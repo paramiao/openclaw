@@ -92,7 +92,7 @@ function configureTaskRegistryMaintenanceRuntimeForTest(params: {
   } satisfies AcpSessionStoreEntry;
   setTaskRegistryMaintenanceRuntimeForTests({
     readAcpSessionEntry: () => emptyAcpEntry,
-    loadSessionStore: () => ({}),
+    readSessionStoreReadOnly: () => ({}),
     resolveStorePath: () => "",
     parseAgentSessionKey: () => null as ParsedAgentSessionKey | null,
     isCronJobActive: () => false,
@@ -1474,7 +1474,7 @@ describe("task-registry", () => {
           entry: undefined,
           storeReadFailed: false,
         }),
-        loadSessionStore: () => ({}),
+        readSessionStoreReadOnly: () => ({}),
         resolveStorePath: () => "",
         parseAgentSessionKey: () => null,
         isCronJobActive: () => false,

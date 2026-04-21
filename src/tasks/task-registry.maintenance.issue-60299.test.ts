@@ -72,7 +72,7 @@ function createTaskRegistryMaintenanceHarness(params: {
             entry: undefined,
             storeReadFailed: false,
           } satisfies AcpSessionStoreEntry),
-    loadSessionStore: () => sessionStore,
+    readSessionStoreReadOnly: () => sessionStore,
     resolveStorePath: () => "",
     isCronJobActive: (jobId: string) => activeCronJobIds.has(jobId),
     getAgentRunContext: (runId: string) =>
